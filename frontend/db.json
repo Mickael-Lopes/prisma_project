@@ -1,0 +1,545 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Mickael Lopes",
+      "email": "mickael@example.com",
+      "createdAt": "2026-09-01"
+    },
+    {
+      "id": 2,
+      "name": "Danilo Assis",
+      "email": "danilo@example.com",
+      "createdAt": "2026-09-01"
+    },
+    {
+      "name": "Naruto Uzumaki",
+      "email": "naruto@gmail.com",
+      "passwordHash": "pbkdf2-sha256:600000:ea4a4b2f78d677b67715d762f5d82c10:75a379a82c010d41e332b6676755729f5f06e31702ebfdf462ce818064b9056b",
+      "createdAt": "2026-10-02T14:27:09.617Z",
+      "id": 3
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Desenvolvimento de Software",
+      "description": "Construa soluções com código."
+    },
+    {
+      "id": 2,
+      "name": "Design",
+      "description": "Transforme ideias em experiências."
+    },
+    {
+      "id": 3,
+      "name": "Dados",
+      "description": "Encontre respostas nos dados."
+    },
+    {
+      "id": 4,
+      "name": "Negócios",
+      "description": "Desenvolva uma visão estratégica."
+    }
+  ],
+  "courses": [
+    {
+      "id": 1,
+      "title": "Interfaces que fazem a diferença",
+      "description": "Do primeiro wireframe a uma experiência que conecta pessoas.",
+      "categoryId": 2,
+      "instructorId": 2,
+      "level": "Iniciante",
+      "totalHours": 12,
+      "art": "design",
+      "publishedAt": "2026-09-01"
+    },
+    {
+      "id": 2,
+      "title": "React: do conceito à prática",
+      "description": "Crie aplicações modernas, componente por componente.",
+      "categoryId": 1,
+      "instructorId": 2,
+      "level": "Intermediário",
+      "totalHours": 18,
+      "art": "react",
+      "publishedAt": "2026-09-01"
+    },
+    {
+      "id": 3,
+      "title": "Python para análise de dados",
+      "description": "Transforme dados em descobertas e boas decisões.",
+      "categoryId": 3,
+      "instructorId": 2,
+      "level": "Iniciante",
+      "totalHours": 16,
+      "art": "data",
+      "publishedAt": "2026-09-01"
+    },
+    {
+      "id": 4,
+      "title": "Identidade visual com propósito",
+      "description": "Construa marcas consistentes, memoráveis e cheias de significado.",
+      "categoryId": 2,
+      "instructorId": 2,
+      "level": "Intermediário",
+      "totalHours": 10,
+      "art": "brand",
+      "publishedAt": "2026-09-01"
+    },
+    {
+      "id": 5,
+      "title": "Desenvolvimento web essencial",
+      "description": "Sua jornada no HTML, CSS e JavaScript começa aqui.",
+      "categoryId": 1,
+      "instructorId": 2,
+      "level": "Iniciante",
+      "totalHours": 24,
+      "art": "web",
+      "publishedAt": "2026-09-01"
+    },
+    {
+      "id": 6,
+      "title": "Ideias que viram negócios",
+      "description": "Valide sua ideia e dê o próximo passo com confiança.",
+      "categoryId": 4,
+      "instructorId": 2,
+      "level": "Intermediário",
+      "totalHours": 8,
+      "art": "business",
+      "publishedAt": "2026-09-01"
+    }
+  ],
+  "modules": [
+    {
+      "id": 1,
+      "courseId": 1,
+      "title": "Fundamentos e primeiros passos",
+      "order": 1
+    },
+    {
+      "id": 2,
+      "courseId": 1,
+      "title": "Colocando em prática",
+      "order": 2
+    },
+    {
+      "id": 3,
+      "courseId": 2,
+      "title": "Fundamentos e primeiros passos",
+      "order": 1
+    },
+    {
+      "id": 4,
+      "courseId": 2,
+      "title": "Colocando em prática",
+      "order": 2
+    },
+    {
+      "id": 5,
+      "courseId": 3,
+      "title": "Fundamentos e primeiros passos",
+      "order": 1
+    },
+    {
+      "id": 6,
+      "courseId": 3,
+      "title": "Colocando em prática",
+      "order": 2
+    },
+    {
+      "id": 7,
+      "courseId": 4,
+      "title": "Fundamentos e primeiros passos",
+      "order": 1
+    },
+    {
+      "id": 8,
+      "courseId": 4,
+      "title": "Colocando em prática",
+      "order": 2
+    },
+    {
+      "id": 9,
+      "courseId": 5,
+      "title": "Fundamentos e primeiros passos",
+      "order": 1
+    },
+    {
+      "id": 10,
+      "courseId": 5,
+      "title": "Colocando em prática",
+      "order": 2
+    },
+    {
+      "id": 11,
+      "courseId": 6,
+      "title": "Fundamentos e primeiros passos",
+      "order": 1
+    },
+    {
+      "id": 12,
+      "courseId": 6,
+      "title": "Colocando em prática",
+      "order": 2
+    }
+  ],
+  "lessons": [
+    {
+      "id": 1,
+      "moduleId": 1,
+      "title": "Conheça o caminho",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 1
+    },
+    {
+      "id": 2,
+      "moduleId": 1,
+      "title": "Os conceitos essenciais",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 2
+    },
+    {
+      "id": 3,
+      "moduleId": 2,
+      "title": "Seu primeiro projeto",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 1
+    },
+    {
+      "id": 4,
+      "moduleId": 2,
+      "title": "Revisão e próximos passos",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 2
+    },
+    {
+      "id": 5,
+      "moduleId": 3,
+      "title": "Conheça o caminho",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 1
+    },
+    {
+      "id": 6,
+      "moduleId": 3,
+      "title": "Os conceitos essenciais",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 2
+    },
+    {
+      "id": 7,
+      "moduleId": 4,
+      "title": "Seu primeiro projeto",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 1
+    },
+    {
+      "id": 8,
+      "moduleId": 4,
+      "title": "Revisão e próximos passos",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 2
+    },
+    {
+      "id": 9,
+      "moduleId": 5,
+      "title": "Conheça o caminho",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 1
+    },
+    {
+      "id": 10,
+      "moduleId": 5,
+      "title": "Os conceitos essenciais",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 2
+    },
+    {
+      "id": 11,
+      "moduleId": 6,
+      "title": "Seu primeiro projeto",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 1
+    },
+    {
+      "id": 12,
+      "moduleId": 6,
+      "title": "Revisão e próximos passos",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 2
+    },
+    {
+      "id": 13,
+      "moduleId": 7,
+      "title": "Conheça o caminho",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 1
+    },
+    {
+      "id": 14,
+      "moduleId": 7,
+      "title": "Os conceitos essenciais",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 2
+    },
+    {
+      "id": 15,
+      "moduleId": 8,
+      "title": "Seu primeiro projeto",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 1
+    },
+    {
+      "id": 16,
+      "moduleId": 8,
+      "title": "Revisão e próximos passos",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 2
+    },
+    {
+      "id": 17,
+      "moduleId": 9,
+      "title": "Conheça o caminho",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 1
+    },
+    {
+      "id": 18,
+      "moduleId": 9,
+      "title": "Os conceitos essenciais",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 2
+    },
+    {
+      "id": 19,
+      "moduleId": 10,
+      "title": "Seu primeiro projeto",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 1
+    },
+    {
+      "id": 20,
+      "moduleId": 10,
+      "title": "Revisão e próximos passos",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 2
+    },
+    {
+      "id": 21,
+      "moduleId": 11,
+      "title": "Conheça o caminho",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 1
+    },
+    {
+      "id": 22,
+      "moduleId": 11,
+      "title": "Os conceitos essenciais",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 2
+    },
+    {
+      "id": 23,
+      "moduleId": 12,
+      "title": "Seu primeiro projeto",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 1
+    },
+    {
+      "id": 24,
+      "moduleId": 12,
+      "title": "Revisão e próximos passos",
+      "contentType": "Texto",
+      "contentUrl": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "durationMinutes": 15,
+      "order": 2
+    }
+  ],
+  "enrollments": [
+    {
+      "id": 1,
+      "userId": 1,
+      "courseId": 1,
+      "enrolledAt": "2026-09-01",
+      "completedAt": "2026-10-02T13:57:12.775Z"
+    }
+  ],
+  "lessonProgress": [
+    {
+      "id": 1,
+      "userId": 1,
+      "lessonId": 1,
+      "status": "COMPLETED",
+      "completedAt": "2026-09-02"
+    },
+    {
+      "userId": 1,
+      "lessonId": 4,
+      "status": "COMPLETED",
+      "completedAt": "2026-09-28T22:38:51.323Z",
+      "id": 2
+    },
+    {
+      "userId": 1,
+      "lessonId": 2,
+      "status": "COMPLETED",
+      "completedAt": "2026-10-02T13:57:11.540Z",
+      "id": 3
+    },
+    {
+      "userId": 1,
+      "lessonId": 3,
+      "status": "COMPLETED",
+      "completedAt": "2026-10-02T13:57:12.750Z",
+      "id": 4
+    }
+  ],
+  "reviews": [
+    {
+      "userId": 1,
+      "courseId": 1,
+      "rating": 5,
+      "comment": "Um curso muito amplo e cheio de conhecimento.",
+      "reviewedAt": "2026-10-02T13:58:00.118Z",
+      "id": 1
+    }
+  ],
+  "tracks": [
+    {
+      "id": 1,
+      "title": "Sua primeira experiência em tecnologia",
+      "description": "Um caminho guiado para tirar suas ideias do papel.",
+      "categoryId": 1
+    }
+  ],
+  "trackCourses": [
+    {
+      "id": 1,
+      "trackId": 1,
+      "courseId": 5,
+      "order": 1
+    },
+    {
+      "id": 2,
+      "trackId": 1,
+      "courseId": 2,
+      "order": 2
+    }
+  ],
+  "certificates": [
+    {
+      "userId": 1,
+      "courseId": 1,
+      "trackId": null,
+      "verificationCode": "b8c216db-10ce-45b6-9f9f-a48a2ec0e6ad",
+      "issuedAt": "2026-10-02T13:58:03.281Z",
+      "id": 1
+    }
+  ],
+  "plans": [
+    {
+      "id": 1,
+      "name": "Essencial",
+      "description": "Um novo começo para sua carreira.",
+      "price": 39.9,
+      "durationMonths": 1
+    },
+    {
+      "id": 2,
+      "name": "Completo",
+      "description": "Mais tempo para ir além.",
+      "price": 199.9,
+      "durationMonths": 6
+    },
+    {
+      "id": 3,
+      "name": "Anual",
+      "description": "Um ano inteiro de possibilidades.",
+      "price": 349.9,
+      "durationMonths": 12
+    }
+  ],
+  "subscriptions": [
+    {
+      "userId": 1,
+      "planId": 2,
+      "startsAt": "2026-09-28T22:42:01.663Z",
+      "endsAt": "2027-03-28T22:42:01.663Z",
+      "id": 1
+    },
+    {
+      "userId": 1,
+      "planId": 2,
+      "startsAt": "2026-10-02T13:48:56.228Z",
+      "endsAt": "2027-04-02T13:48:56.228Z",
+      "id": 2
+    }
+  ],
+  "payments": [
+    {
+      "subscriptionId": 1,
+      "amount": 199.9,
+      "paidAt": "2026-09-28T22:42:01.663Z",
+      "method": "PIX",
+      "gatewayTransactionId": "SIM-a02f610f-2152-4732-83c4-c15e5be54109",
+      "endsAt": "2027-03-28T22:42:01.663Z",
+      "id": 1
+    },
+    {
+      "subscriptionId": 2,
+      "amount": 199.9,
+      "paidAt": "2026-10-02T13:48:56.228Z",
+      "method": "Cartão de crédito",
+      "gatewayTransactionId": "SIM-d1e53e2c-c17b-49ec-b8e4-d43f96fff200",
+      "endsAt": "2027-04-02T13:48:56.228Z",
+      "id": 2
+    }
+  ]
+}
