@@ -4,7 +4,10 @@ import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { LoginDto } from './dto/login.dto';
 
-export interface JwtPayload { sub: number; email: string; }
+export interface JwtPayload {
+  sub: number;
+  email: string;
+}
 
 @Injectable()
 export class AuthService {

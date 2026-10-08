@@ -3,6 +3,16 @@ import { PrismaService } from '../prisma/prisma.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import * as bcrypt from 'bcrypt';
+import { PaginationDto } from '../common/pagination.dto';
+
+const publicUserSelect = {
+  id: true,
+  name: true,
+  email: true,
+  profile: true,
+  createdAt: true,
+  updateAt: true,
+} as const;
 
 @Injectable()
 export class UsersService {
@@ -14,6 +24,7 @@ export class UsersService {
 
     return this.prisma.user.create({
       data: { ...createUserDto, password: hash },
+      select: publicUserSelect,
     });
   }
 
@@ -23,12 +34,16 @@ export class UsersService {
     });
   }
 
-  async findAll() {
+  async findAll(query: PaginationDto = new PaginationDto()) {
     return this.prisma.user.findMany({
+      skip: query.skip,
+      take: query.take,
+      orderBy: { id: 'asc' },
       select: {
         id: true,
         name: true,
         email: true,
+        profile: true,
         createdAt: true,
         updateAt: true,
       },
@@ -42,6 +57,7 @@ export class UsersService {
         id: true,
         name: true,
         email: true,
+        profile: true,
         createdAt: true,
         updateAt: true,
       },
@@ -57,14 +73,16 @@ export class UsersService {
   async update(id: number, updateUserDto: UpdateUserDto) {
     await this.findOne(id); // Valida se o usuário existe antes de atualizar
 
-    if (updateUserDto.password) {
+    const data = { ...updateUserDto };
+    if (data.password) {
       const salt = await bcrypt.genSalt();
-      updateUserDto.password = await bcrypt.hash(updateUserDto.password, salt);
+      data.password = await bcrypt.hash(data.password, salt);
     }
 
     return this.prisma.user.update({
       where: { id },
-      data: updateUserDto,
+      data,
+      select: publicUserSelect,
     });
   }
 
@@ -73,6 +91,7 @@ export class UsersService {
 
     return this.prisma.user.delete({
       where: { id },
+      select: publicUserSelect,
     });
   }
 }

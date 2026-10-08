@@ -1,98 +1,168 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Plataforma de cursos — API NestJS
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+API REST com NestJS, Prisma 7, PostgreSQL, JWT e Swagger. Implementa as 14 entidades do anexo **Plataforma de cursos**, com criação, listagem, consulta, atualização e exclusão.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Executar
 
-## Description
+Use Node.js 22.12+ (validado com Node.js 24) e PostgreSQL. Configure `.env`:
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
-
-```bash
-$ npm install
+```dotenv
+DATABASE_URL="postgresql://USUARIO:SENHA@localhost:5432/DBdev?schema=public"
+JWT_SECRET="substitua-por-um-segredo-longo-e-aleatorio"
 ```
 
-## Compile and run the project
-
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm install
+npm run db:generate
+npm run db:migrate
+npm run start:dev
 ```
 
-## Run tests
+Swagger: **http://localhost:3000/api**. Para produção: `npm run build` e `npm run start:prod`.
 
-```bash
-# unit tests
-$ npm run test
+Autentique um usuário existente em `POST /auth/login` e copie o `access_token` para o botão **Authorize** do Swagger. Os CRUDs exigem `Authorization: Bearer <token>`. Somente administradores podem criar, editar e excluir registros, inclusive usuários. A listagem e consulta de usuários também são exclusivas de administradores; os outros GETs permanecem disponíveis para usuários autenticados.
 
-# e2e tests
-$ npm run test:e2e
+Para habilitar o primeiro administrador, execute localmente para uma conta já existente:
 
-# test coverage
-$ npm run test:cov
+```powershell
+npm run admin:grant -- email-da-conta@example.com
 ```
 
-## Deployment
+O comando altera somente o perfil dessa conta para `ADMIN`, sem alterar a senha. Depois, entre na gestão com essa conta. Administradores podem cadastrar e editar usuários com `profile: "USER"` ou `profile: "ADMIN"`. Não existe cadastro público. Em um banco vazio, provisione a primeira conta diretamente no banco com senha bcrypt antes de usar esse comando.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+`GET /auth/me` retorna os dados e o perfil atual da sessão. O perfil é consultado no banco a cada requisição autenticada; rebaixar ou excluir uma conta revoga seu acesso administrativo imediatamente, mesmo com um token ainda válido. Ausência de token retorna 401; perfil sem permissão retorna 403.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+```json
+{"name":"Maria Silva","email":"maria@example.com","password":"senha123"}
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Login:
 
-## Resources
+```json
+{"email":"maria@example.com","password":"senha123"}
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+O hash da senha é armazenado com bcrypt e não aparece nas respostas do CRUD. Alterações de perfil exigem uma requisição autenticada de administrador; usuários comuns não podem promover a própria conta.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## Entidades e rotas
 
-## Support
+Os nomes em inglês seguem os modelos e a API já existentes (`User`, `Category`). A rota `/category` foi preservada.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+| Entidade do anexo | Modelo Prisma | Rota base | Filtros de listagem |
+| --- | --- | --- | --- |
+| Usuários | User | `/users` | — |
+| Categorias | Category | `/category` | — |
+| Cursos | Course | `/courses` | categoryId, instructorId |
+| Módulos | CourseModule | `/modules` | courseId |
+| Aulas | Lesson | `/lessons` | moduleId |
+| Matrículas | Enrollment | `/enrollments` | userId, courseId |
+| Progresso_Aulas | LessonProgress | `/lesson-progress` | userId, lessonId |
+| Avaliações | Review | `/reviews` | userId, courseId |
+| Trilhas | LearningTrack | `/tracks` | categoryId |
+| Trilhas_Cursos | TrackCourse | `/track-courses` | trackId, courseId |
+| Certificados | Certificate | `/certificates` | userId, courseId, trackId |
+| Planos | Plan | `/plans` | — |
+| Assinaturas | Subscription | `/subscriptions` | userId, planId |
+| Pagamentos | Payment | `/payments` | subscriptionId |
 
-## Stay in touch
+Cada rota oferece `POST /recurso`, `GET /recurso`, `GET /recurso/:id`, `PATCH /recurso/:id` e `DELETE /recurso/:id`.
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+As tabelas associativas usam as chaves compostas do anexo, sem ID artificial:
 
-## License
+- Progresso: `GET`, `PATCH` e `DELETE /lesson-progress/:userId/:lessonId`.
+- Cursos de trilha: `GET`, `PATCH` e `DELETE /track-courses/:trackId/:courseId`.
+- As chaves compostas não são editáveis por `PATCH`; para mudar a associação, exclua e cadastre outra.
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Todas as listagens aceitam `skip` (padrão 0) e `take` (padrão 50, máximo 100). Exemplos:
+
+```text
+GET /courses?categoryId=1&take=20&skip=0
+GET /modules?courseId=1
+GET /lessons?moduleId=1
+GET /track-courses?trackId=1
+```
+
+Módulos, aulas e cursos de trilha são ordenados pelo pai e pelo campo `order`. Os filtros retornam os registros com seus IDs de relacionamento, sem carregar todas as relações em cascata.
+
+## Exemplo de cadastros
+
+Use os IDs retornados pelas requisições anteriores. Os corpos completos, incluindo os campos opcionais, estão no Swagger.
+
+```text
+POST /category
+{"name":"Programação","description":"Desenvolvimento de software"}
+
+POST /courses
+{"title":"NestJS","description":"Criação de APIs","instructorId":1,"categoryId":1,"level":"BEGINNER","totalLessons":10,"totalHours":5.5}
+
+POST /modules
+{"courseId":1,"title":"Introdução","order":1}
+
+POST /lessons
+{"moduleId":1,"title":"Primeira API","contentType":"VIDEO","contentUrl":"https://example.com/aula","durationMinutes":30,"order":1}
+
+POST /enrollments
+{"userId":1,"courseId":1}
+
+POST /lesson-progress
+{"userId":1,"lessonId":1,"status":"COMPLETED"}
+
+POST /reviews
+{"userId":1,"courseId":1,"rating":5,"comment":"Ótimo curso"}
+
+POST /tracks
+{"title":"Backend","description":"Formação em APIs","categoryId":1}
+
+POST /track-courses
+{"trackId":1,"courseId":1,"order":1}
+
+POST /certificates
+{"userId":1,"courseId":1,"trackId":1}
+
+POST /plans
+{"name":"Anual","description":"Acesso por 12 meses","price":199.9,"durationMonths":12}
+
+POST /subscriptions
+{"userId":1,"planId":1,"startsAt":"2026-09-26T00:00:00Z","endsAt":"2027-09-26T00:00:00Z"}
+
+POST /payments
+{"subscriptionId":1,"amount":199.9,"paidAt":"2026-09-26T00:00:00Z","method":"PIX","gatewayTransactionId":"transacao-001","endsAt":"2027-09-26T00:00:00Z"}
+```
+
+## Validações e decisões de modelagem
+
+- Todos os relacionamentos têm chaves estrangeiras. Registros com dependências não podem ser excluídos; remova os dependentes primeiro. A exceção é a trilha opcional de um certificado, que vira `null` quando a trilha é excluída.
+- E-mail, nome de categoria, código de certificado e ID de transação são únicos. Há uma matrícula e uma avaliação por usuário/curso. A ordem é única dentro de cada curso, módulo ou trilha.
+- `level`: `BEGINNER`, `INTERMEDIATE`, `ADVANCED`. `contentType`: `VIDEO`, `TEXT`, `QUIZ`. `status` de progresso: `IN_PROGRESS`, `COMPLETED`.
+- `rating` é inteiro de 1 a 5; ordens, IDs e duração do plano são inteiros positivos. Duração de aula, totais e valores monetários não podem ser negativos.
+- `price` e `amount` usam `Decimal(12,2)`; `totalHours` usa `Decimal(10,2)`. A API recebe números com até duas casas decimais e retorna decimais como strings para preservar precisão.
+- Datas usam ISO 8601. Datas finais não podem anteceder as iniciais, inclusive em atualizações parciais. `completedAt` de matrícula pode ser `null`.
+- Ao concluir uma aula, `completedAt` é preenchido automaticamente quando omitido. Ao mudar para `IN_PROGRESS`, a data é limpa. O código de certificado é um UUID gerado automaticamente quando omitido.
+- Campos desconhecidos, IDs inválidos e `null` em campos obrigatórios retornam 400. Registros ausentes retornam 404. Duplicidades e conflitos de relacionamento retornam 409.
+- `User.name` permanece anulável no schema para compatibilidade com a tabela existente; o cadastro via API exige nome completo.
+- No anexo, `DataFim` está duplicada em Assinaturas: foi representada uma única vez, por `endsAt`. `ValorPago` foi interpretado como valor monetário (`amount`), relacionado ao plano por meio da assinatura. A `DataFim` listada em Pagamentos foi mantida como `endsAt`.
+- O escopo é a persistência e os CRUDs. `totalLessons`/`totalHours` são campos informados pelo cliente; emissão de certificados, matrícula e registro de pagamento são operações explícitas, sem cálculo automático de conclusão, processamento real de cobrança ou integração com gateway.
+
+## Migrations
+
+`prisma/migrations/20260926000000_course_platform/migration.sql` adiciona as 12 tabelas restantes às tabelas `User` e `Category` existentes, com índices, FKs e restrições de integridade. Não altera nem exclui os dados atuais dessas duas tabelas. As migrations antigas foram preservadas.
+
+Algumas regras (`CHECK`, como intervalo de notas, valores não negativos e datas) estão no SQL da migration, pois não são representadas pelo schema Prisma. Use as migrations para criar o banco completo.
+
+## Verificação
+
+```bash
+npx prisma validate
+npm run build
+npm test -- --runInBand
+npm run test:e2e -- --runInBand
+npm run test:integration
+```
+
+O teste de integração usa o PostgreSQL de `DATABASE_URL`, cria um schema aleatório `crud_test_<uuid>`, aplica as migrations nele e o remove ao finalizar. O usuário do banco precisa poder criar schemas. Os testes exercitam os 14 CRUDs por HTTP, JWT, proteção de senhas, validações, filtros, ordenação, erros de integridade e documentação Swagger, sem usar os registros do schema da aplicação.
+
+## Login da plataforma
+
+Inicie o backend com npm run start:dev e o frontend com npm run dev na pasta frontend. A plataforma exige login por e-mail e senha; usa a API NestJS e o PostgreSQL, sem depender do JSON Server. O botão Sair encerra a sessão. ADMIN pode abrir Gestão da plataforma e gerenciar os recursos; USER vê Acesso restrito nessa aba. As permissões de escrita continuam protegidas também no backend.
+
+No Swagger em /api, autentique uma conta ADMIN em POST /auth/login, informe o access_token em Authorize e use POST /users com profile ADMIN ou USER. O padrão é USER. Todas as operações de escrita dos módulos são persistidas no PostgreSQL. Para uma base sem administrador, use o procedimento admin:grant já documentado neste projeto.

@@ -1,11 +1,12 @@
 import 'dotenv/config';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PassportStrategy } from '@nestjs/passport';
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor() {
+  constructor(private readonly prisma: PrismaService) {
     const secret = process.env.JWT_SECRET;
     if (!secret) throw new Error('JWT_SECRET não definida');
 
@@ -18,7 +19,11 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   // Se o token for válido, o NestJS anexa este retorno ao objeto da requisição (req.user)
-  validate({ sub, email }: { sub: number; email: string }) {
-    return { userId: sub, email };
+  async validate({ sub }: { sub: number }) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: sub }, select: { id: true, email: true, name: true, profile: true },
+    });
+    if (!user) throw new UnauthorizedException('Usuário não encontrado.');
+    return { userId: user.id, email: user.email, name: user.name, profile: user.profile };
   }
 }

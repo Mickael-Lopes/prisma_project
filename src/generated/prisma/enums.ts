@@ -15,3 +15,29 @@ export const Profile = {
 } as const
 
 export type Profile = (typeof Profile)[keyof typeof Profile]
+
+
+export const CourseLevel = {
+  BEGINNER: 'BEGINNER',
+  INTERMEDIATE: 'INTERMEDIATE',
+  ADVANCED: 'ADVANCED'
+} as const
+
+export type CourseLevel = (typeof CourseLevel)[keyof typeof CourseLevel]
+
+
+export const ContentType = {
+  VIDEO: 'VIDEO',
+  TEXT: 'TEXT',
+  QUIZ: 'QUIZ'
+} as const
+
+export type ContentType = (typeof ContentType)[keyof typeof ContentType]
+
+
+export const ProgressStatus = {
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type ProgressStatus = (typeof ProgressStatus)[keyof typeof ProgressStatus]
