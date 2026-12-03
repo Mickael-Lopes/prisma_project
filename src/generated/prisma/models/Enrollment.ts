@@ -44,6 +44,7 @@ export type EnrollmentMinAggregateOutputType = {
   courseId: number | null
   enrolledAt: Date | null
   completedAt: Date | null
+  requiresSubscription: boolean | null
 }
 
 export type EnrollmentMaxAggregateOutputType = {
@@ -52,6 +53,7 @@ export type EnrollmentMaxAggregateOutputType = {
   courseId: number | null
   enrolledAt: Date | null
   completedAt: Date | null
+  requiresSubscription: boolean | null
 }
 
 export type EnrollmentCountAggregateOutputType = {
@@ -60,6 +62,7 @@ export type EnrollmentCountAggregateOutputType = {
   courseId: number
   enrolledAt: number
   completedAt: number
+  requiresSubscription: number
   _all: number
 }
 
@@ -82,6 +85,7 @@ export type EnrollmentMinAggregateInputType = {
   courseId?: true
   enrolledAt?: true
   completedAt?: true
+  requiresSubscription?: true
 }
 
 export type EnrollmentMaxAggregateInputType = {
@@ -90,6 +94,7 @@ export type EnrollmentMaxAggregateInputType = {
   courseId?: true
   enrolledAt?: true
   completedAt?: true
+  requiresSubscription?: true
 }
 
 export type EnrollmentCountAggregateInputType = {
@@ -98,6 +103,7 @@ export type EnrollmentCountAggregateInputType = {
   courseId?: true
   enrolledAt?: true
   completedAt?: true
+  requiresSubscription?: true
   _all?: true
 }
 
@@ -193,6 +199,7 @@ export type EnrollmentGroupByOutputType = {
   courseId: number
   enrolledAt: Date
   completedAt: Date | null
+  requiresSubscription: boolean
   _count: EnrollmentCountAggregateOutputType | null
   _avg: EnrollmentAvgAggregateOutputType | null
   _sum: EnrollmentSumAggregateOutputType | null
@@ -224,6 +231,7 @@ export type EnrollmentWhereInput = {
   courseId?: Prisma.IntFilter<"Enrollment"> | number
   enrolledAt?: Prisma.DateTimeFilter<"Enrollment"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"Enrollment"> | Date | string | null
+  requiresSubscription?: Prisma.BoolFilter<"Enrollment"> | boolean
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   course?: Prisma.XOR<Prisma.CourseScalarRelationFilter, Prisma.CourseWhereInput>
 }
@@ -234,6 +242,7 @@ export type EnrollmentOrderByWithRelationInput = {
   courseId?: Prisma.SortOrder
   enrolledAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  requiresSubscription?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   course?: Prisma.CourseOrderByWithRelationInput
 }
@@ -248,6 +257,7 @@ export type EnrollmentWhereUniqueInput = Prisma.AtLeast<{
   courseId?: Prisma.IntFilter<"Enrollment"> | number
   enrolledAt?: Prisma.DateTimeFilter<"Enrollment"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"Enrollment"> | Date | string | null
+  requiresSubscription?: Prisma.BoolFilter<"Enrollment"> | boolean
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   course?: Prisma.XOR<Prisma.CourseScalarRelationFilter, Prisma.CourseWhereInput>
 }, "id" | "userId_courseId">
@@ -258,6 +268,7 @@ export type EnrollmentOrderByWithAggregationInput = {
   courseId?: Prisma.SortOrder
   enrolledAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  requiresSubscription?: Prisma.SortOrder
   _count?: Prisma.EnrollmentCountOrderByAggregateInput
   _avg?: Prisma.EnrollmentAvgOrderByAggregateInput
   _max?: Prisma.EnrollmentMaxOrderByAggregateInput
@@ -274,11 +285,13 @@ export type EnrollmentScalarWhereWithAggregatesInput = {
   courseId?: Prisma.IntWithAggregatesFilter<"Enrollment"> | number
   enrolledAt?: Prisma.DateTimeWithAggregatesFilter<"Enrollment"> | Date | string
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Enrollment"> | Date | string | null
+  requiresSubscription?: Prisma.BoolWithAggregatesFilter<"Enrollment"> | boolean
 }
 
 export type EnrollmentCreateInput = {
   enrolledAt?: Date | string
   completedAt?: Date | string | null
+  requiresSubscription?: boolean
   user: Prisma.UserCreateNestedOneWithoutEnrollmentsInput
   course: Prisma.CourseCreateNestedOneWithoutEnrollmentsInput
 }
@@ -289,11 +302,13 @@ export type EnrollmentUncheckedCreateInput = {
   courseId: number
   enrolledAt?: Date | string
   completedAt?: Date | string | null
+  requiresSubscription?: boolean
 }
 
 export type EnrollmentUpdateInput = {
   enrolledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiresSubscription?: Prisma.BoolFieldUpdateOperationsInput | boolean
   user?: Prisma.UserUpdateOneRequiredWithoutEnrollmentsNestedInput
   course?: Prisma.CourseUpdateOneRequiredWithoutEnrollmentsNestedInput
 }
@@ -304,6 +319,7 @@ export type EnrollmentUncheckedUpdateInput = {
   courseId?: Prisma.IntFieldUpdateOperationsInput | number
   enrolledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiresSubscription?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type EnrollmentCreateManyInput = {
@@ -312,11 +328,13 @@ export type EnrollmentCreateManyInput = {
   courseId: number
   enrolledAt?: Date | string
   completedAt?: Date | string | null
+  requiresSubscription?: boolean
 }
 
 export type EnrollmentUpdateManyMutationInput = {
   enrolledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiresSubscription?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type EnrollmentUncheckedUpdateManyInput = {
@@ -325,6 +343,7 @@ export type EnrollmentUncheckedUpdateManyInput = {
   courseId?: Prisma.IntFieldUpdateOperationsInput | number
   enrolledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiresSubscription?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type EnrollmentListRelationFilter = {
@@ -348,6 +367,7 @@ export type EnrollmentCountOrderByAggregateInput = {
   courseId?: Prisma.SortOrder
   enrolledAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  requiresSubscription?: Prisma.SortOrder
 }
 
 export type EnrollmentAvgOrderByAggregateInput = {
@@ -362,6 +382,7 @@ export type EnrollmentMaxOrderByAggregateInput = {
   courseId?: Prisma.SortOrder
   enrolledAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  requiresSubscription?: Prisma.SortOrder
 }
 
 export type EnrollmentMinOrderByAggregateInput = {
@@ -370,6 +391,7 @@ export type EnrollmentMinOrderByAggregateInput = {
   courseId?: Prisma.SortOrder
   enrolledAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  requiresSubscription?: Prisma.SortOrder
 }
 
 export type EnrollmentSumOrderByAggregateInput = {
@@ -466,9 +488,14 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type EnrollmentCreateWithoutUserInput = {
   enrolledAt?: Date | string
   completedAt?: Date | string | null
+  requiresSubscription?: boolean
   course: Prisma.CourseCreateNestedOneWithoutEnrollmentsInput
 }
 
@@ -477,6 +504,7 @@ export type EnrollmentUncheckedCreateWithoutUserInput = {
   courseId: number
   enrolledAt?: Date | string
   completedAt?: Date | string | null
+  requiresSubscription?: boolean
 }
 
 export type EnrollmentCreateOrConnectWithoutUserInput = {
@@ -514,11 +542,13 @@ export type EnrollmentScalarWhereInput = {
   courseId?: Prisma.IntFilter<"Enrollment"> | number
   enrolledAt?: Prisma.DateTimeFilter<"Enrollment"> | Date | string
   completedAt?: Prisma.DateTimeNullableFilter<"Enrollment"> | Date | string | null
+  requiresSubscription?: Prisma.BoolFilter<"Enrollment"> | boolean
 }
 
 export type EnrollmentCreateWithoutCourseInput = {
   enrolledAt?: Date | string
   completedAt?: Date | string | null
+  requiresSubscription?: boolean
   user: Prisma.UserCreateNestedOneWithoutEnrollmentsInput
 }
 
@@ -527,6 +557,7 @@ export type EnrollmentUncheckedCreateWithoutCourseInput = {
   userId: number
   enrolledAt?: Date | string
   completedAt?: Date | string | null
+  requiresSubscription?: boolean
 }
 
 export type EnrollmentCreateOrConnectWithoutCourseInput = {
@@ -560,11 +591,13 @@ export type EnrollmentCreateManyUserInput = {
   courseId: number
   enrolledAt?: Date | string
   completedAt?: Date | string | null
+  requiresSubscription?: boolean
 }
 
 export type EnrollmentUpdateWithoutUserInput = {
   enrolledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiresSubscription?: Prisma.BoolFieldUpdateOperationsInput | boolean
   course?: Prisma.CourseUpdateOneRequiredWithoutEnrollmentsNestedInput
 }
 
@@ -573,6 +606,7 @@ export type EnrollmentUncheckedUpdateWithoutUserInput = {
   courseId?: Prisma.IntFieldUpdateOperationsInput | number
   enrolledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiresSubscription?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type EnrollmentUncheckedUpdateManyWithoutUserInput = {
@@ -580,6 +614,7 @@ export type EnrollmentUncheckedUpdateManyWithoutUserInput = {
   courseId?: Prisma.IntFieldUpdateOperationsInput | number
   enrolledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiresSubscription?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type EnrollmentCreateManyCourseInput = {
@@ -587,11 +622,13 @@ export type EnrollmentCreateManyCourseInput = {
   userId: number
   enrolledAt?: Date | string
   completedAt?: Date | string | null
+  requiresSubscription?: boolean
 }
 
 export type EnrollmentUpdateWithoutCourseInput = {
   enrolledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiresSubscription?: Prisma.BoolFieldUpdateOperationsInput | boolean
   user?: Prisma.UserUpdateOneRequiredWithoutEnrollmentsNestedInput
 }
 
@@ -600,6 +637,7 @@ export type EnrollmentUncheckedUpdateWithoutCourseInput = {
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   enrolledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiresSubscription?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type EnrollmentUncheckedUpdateManyWithoutCourseInput = {
@@ -607,6 +645,7 @@ export type EnrollmentUncheckedUpdateManyWithoutCourseInput = {
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   enrolledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiresSubscription?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -617,6 +656,7 @@ export type EnrollmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   courseId?: boolean
   enrolledAt?: boolean
   completedAt?: boolean
+  requiresSubscription?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["enrollment"]>
@@ -627,6 +667,7 @@ export type EnrollmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   courseId?: boolean
   enrolledAt?: boolean
   completedAt?: boolean
+  requiresSubscription?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["enrollment"]>
@@ -637,6 +678,7 @@ export type EnrollmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   courseId?: boolean
   enrolledAt?: boolean
   completedAt?: boolean
+  requiresSubscription?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["enrollment"]>
@@ -647,9 +689,10 @@ export type EnrollmentSelectScalar = {
   courseId?: boolean
   enrolledAt?: boolean
   completedAt?: boolean
+  requiresSubscription?: boolean
 }
 
-export type EnrollmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "courseId" | "enrolledAt" | "completedAt", ExtArgs["result"]["enrollment"]>
+export type EnrollmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "courseId" | "enrolledAt" | "completedAt" | "requiresSubscription", ExtArgs["result"]["enrollment"]>
 export type EnrollmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
@@ -675,6 +718,7 @@ export type $EnrollmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     courseId: number
     enrolledAt: Date
     completedAt: Date | null
+    requiresSubscription: boolean
   }, ExtArgs["result"]["enrollment"]>
   composites: {}
 }
@@ -1105,6 +1149,7 @@ export interface EnrollmentFieldRefs {
   readonly courseId: Prisma.FieldRef<"Enrollment", 'Int'>
   readonly enrolledAt: Prisma.FieldRef<"Enrollment", 'DateTime'>
   readonly completedAt: Prisma.FieldRef<"Enrollment", 'DateTime'>
+  readonly requiresSubscription: Prisma.FieldRef<"Enrollment", 'Boolean'>
 }
     
 

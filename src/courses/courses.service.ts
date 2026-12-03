@@ -8,8 +8,26 @@ import { ListCourseDto } from './dto/list-courses.dto';
 export class CourseService {
   constructor(private readonly prisma: PrismaService) {}
 
+  // O evento course.created é gravado na mesma transação (outbox) e
+  // publicado no Kafka pelo WelcomeWorker.
   create(dto: CreateCourseDto) {
-    return this.prisma.course.create({ data: dto });
+    return this.prisma.$transaction(async (tx) => {
+      const course = await tx.course.create({ data: dto });
+      await tx.outboxEvent.create({
+        data: {
+          type: 'course.created',
+          payload: {
+            courseId: course.id,
+            title: course.title,
+            categoryId: course.categoryId,
+            instructorId: course.instructorId,
+            level: course.level,
+            publishedAt: course.publishedAt.toISOString(),
+          },
+        },
+      });
+      return course;
+    });
   }
 
   findAll(query: ListCourseDto = new ListCourseDto()) {

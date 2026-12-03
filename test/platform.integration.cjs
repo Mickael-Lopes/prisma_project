@@ -573,6 +573,7 @@ describe(
       const learner = (await request(server).post('/users').set(auth()).send({ name: 'Aluno Independente', email: 'learning@example.com', password: 'senha123', profile: 'USER' }).expect(201)).body;
       const learnerToken = (await request(server).post('/auth/login').send({ email: learner.email, password: 'senha123' }).expect(200)).body.access_token;
       const learnerAuth = { Authorization: 'Bearer ' + learnerToken };
+      await app.get(PrismaService).storeAccess.create({ data: { userId: learner.id, expiresAt: new Date(Date.now() + 3600000), productId: 'test' } });
       const courseId = ids.courses, lessonId = ids.lessons;
       await request(server).post('/learning/courses/' + courseId + '/enroll').expect(401);
       await request(server).post('/learning/lessons/' + lessonId + '/complete').set(learnerAuth).expect(403);

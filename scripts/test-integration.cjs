@@ -14,6 +14,7 @@ async function main() {
   const client = new Client({ connectionString: process.env.DATABASE_URL });
   const env = {
     ...process.env,
+    KAFKA_BROKERS: '',
     DATABASE_URL: url.toString(),
     JWT_SECRET: randomUUID(),
     CRUD_TEST_SCHEMA: schema,
@@ -25,7 +26,7 @@ async function main() {
     created = true;
     for (const args of [
       [path.resolve('node_modules/prisma/build/index.js'), 'migrate', 'deploy'],
-      ['--test', 'test/platform.integration.cjs'],
+      ['--test', '--test-concurrency=1', 'test/platform.integration.cjs', 'test/mobile.integration.cjs', ...(process.env.KAFKA_TEST_BROKERS ? ['test/kafka.integration.cjs'] : [])],
     ]) {
       const result = spawnSync(process.execPath, args, {
         env,

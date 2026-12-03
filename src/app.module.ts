@@ -1,4 +1,5 @@
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { MobileModule } from './mobile/mobile.module';
 import { AdminGuard } from './auth/admin.guard';
 import { PrismaExceptionFilter } from './common/prisma-exception.filter';
 import { PaymentModule } from './payments/payments.module';
@@ -23,6 +24,7 @@ import { CategoryModule } from './category/category.module';
 
 @Module({
   imports: [
+    MobileModule,
     PrismaModule,
     UsersModule,
     AuthModule,

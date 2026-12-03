@@ -1,3 +1,5 @@
+import { ownUserId, requireOwner } from '../common/student-scope';
+import type { StudentRequest } from '../mobile/mobile.dto';
 import { AdminOnly } from '../auth/admin.guard';
 import {
   Body,
@@ -8,6 +10,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
@@ -34,7 +37,9 @@ export class LessonProgressController {
 
   @Get()
   @ApiOperation({ summary: 'Listar registros com filtros e paginação' })
-  findAll(@Query() query: ListLessonProgressDto) {
+  findAll(@Query() query: ListLessonProgressDto, @Req() req: StudentRequest) {
+    const userId = ownUserId(req);
+    if (userId !== undefined) query.userId = userId;
     return this.service.findAll(query);
   }
 
@@ -43,7 +48,9 @@ export class LessonProgressController {
   findOne(
     @Param('userId', PositiveIntPipe) userId: number,
     @Param('lessonId', PositiveIntPipe) lessonId: number,
+    @Req() req: StudentRequest,
   ) {
+    requireOwner(req, userId);
     return this.service.findOne(userId, lessonId);
   }
 
@@ -68,4 +75,3 @@ export class LessonProgressController {
     return this.service.remove(userId, lessonId);
   }
 }
-

@@ -14,18 +14,26 @@ export class PaymentService {
     return this.prisma.payment.create({ data: dto });
   }
 
-  findAll(query: ListPaymentDto = new ListPaymentDto()) {
+  findAll(query: ListPaymentDto = new ListPaymentDto(), userId?: number) {
     const { skip, take, ...where } = query;
     return this.prisma.payment.findMany({
-      where,
+      where: {
+        ...where,
+        ...(userId === undefined ? {} : { subscription: { userId } }),
+      },
       skip,
       take,
       orderBy: { id: 'asc' },
     });
   }
 
-  findOne(id: number) {
-    return this.prisma.payment.findUniqueOrThrow({ where: { id } });
+  findOne(id: number, userId?: number) {
+    return this.prisma.payment.findUniqueOrThrow({
+      where: {
+        id,
+        ...(userId === undefined ? {} : { subscription: { userId } }),
+      },
+    });
   }
 
   async update(id: number, dto: UpdatePaymentDto) {

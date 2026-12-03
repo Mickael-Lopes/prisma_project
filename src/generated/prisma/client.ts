@@ -109,3 +109,23 @@ export type Subscription = Prisma.SubscriptionModel
  * 
  */
 export type Payment = Prisma.PaymentModel
+/**
+ * Model StoreAccess
+ * 
+ */
+export type StoreAccess = Prisma.StoreAccessModel
+/**
+ * Model OutboxEvent
+ * 
+ */
+export type OutboxEvent = Prisma.OutboxEventModel
+/**
+ * Model WelcomeNotification
+ * 
+ */
+export type WelcomeNotification = Prisma.WelcomeNotificationModel
+/**
+ * Model PushDevice
+ * 
+ */
+export type PushDevice = Prisma.PushDeviceModel
